@@ -1,47 +1,112 @@
-# Elasticsearch Python Tutorial
+# ElasticSearch_Task
 
-Welcome to the Elasticsearch Python Tutorial repository! This resource is designed to help you get better at Elasticsearch using the Python client. Inside, you'll find notebooks, slides, and a YouTube series to guide you through the learning process.
+A small project demonstrating how to work with **Elasticsearch** using **Python** and **FastAPI**.  
+The project indexes NASA APOD (Astronomy Picture of the Day) dataset, stores it in Elasticsearch, 
+and provides REST API endpoints for searching and analytics.
+Frontend was provided by the tutorial author.
 
-## Repository contents
+---
 
-- `notebooks/`: Jupyter notebooks with hands-on Elasticsearch examples.
-- `slides/`: Presentation slides used in the YouTube series.
-- `data/`: Datasets used in the tutorials.
+## Tech stack
+- Python
+- FastAPI
+- Elasticsearch
+- Docker
 
-## YouTube series
+---
 
-In this YouTube series, we explain some concepts in details. Each video corresponds to specific notebooks. The notebooks have a prefix in this format `<video_number>_notebook_name`, for example `3_create_index` corresponds to the 3rd video in the series.
+## Project structure
+```text
+ElasticSearch_Task/
+├── data/
+│   └── apod_raw.json              # dataset used for indexing
+├── final_project/
+│   └── getting_started/
+│       ├── frontend/
+│       └── backend/
+│           ├── main.py                  # FastAPI application with API endpoints
+│           ├── utils.py                 # helper functions (Elasticsearch client, retries)
+│           ├── index_data.py            # indexes APOD
+│           ├── index_data_raw.py        # indexes raw APOD data with HTML tags
+│           ├── index_data_embedding.py  # indexes APOD data with embeddings
+│           └── config.py                # constants (index names, settings)
+├── requirements.txt
+└── README.md
+```
 
-[Watch the Elasticsearch Python tutorial series](https://www.youtube.com/watch?v=U3EUBGMVWZ4&list=PLMSb3cZXtIfpiHVLwXhaWk3KDXuklHdj5)
+---
 
-## Getting started
+## Installation & Run
 
-1. Clone this repository:
 
-    ```bash
-    git clone https://github.com/ImadSaddik/ElasticSearch_Python_Tutorial
-    ```
+### 1. Run Elasticsearch in Docker
 
-2. Install the required dependencies:
+```bash
+docker run -d --name elasticsearch -p 9200:9200 \
+  -e "discovery.type=single-node" \
+  docker.elastic.co/elasticsearch/elasticsearch:8.15.0
+```
 
-    ```bash
-    pip install -r requirements.txt
-    ```
 
-3. Open the notebooks in the `notebooks/` directory and start learning!
+### 2. Clone the repository and install dependencies:
 
-## Prerequisites
+```bash
+git clone https://github.com/your-username/ElasticSearch_Task.git
+cd ElasticSearch_Task/final_project/getting_started/backend
+python -m venv .venv
+.venv\Scripts\activate  # for Windows
+pip install -r requirements.txt
+````
 
-- Basic Python knowledge
-- Familiarity with data structures and JSON
-- Elasticsearch installed locally or access to a remote instance, watch this [video](https://www.youtube.com/watch?v=U3EUBGMVWZ4) to install Elasticsearch locally.
 
-## Contributing
+### 3. Index the dataset
 
-We welcome contributions! If you find any issues or have suggestions for improvements, please open an issue or submit a pull request.
+```bash
+cd final_project/getting_started/backend
 
-## Contact
+python index_data_raw.py
+python index_data_ngram.py
+python index_data_embedding.py
+```
 
-For any questions or feedback, please reach out to [simad3647@gmail.com](mailto:simad3647@gmail.com) or leave a comment on the YouTube videos.
 
-Happy learning, and enjoy your journey into Elasticsearch with Python!
+### 4. Start FastAPI server
+
+```bash
+fastapi dev main.py
+
+or
+
+uvicorn main:app --reload
+```
+The server will run at:
+http://127.0.0.1:8000
+
+API docs: http://127.0.0.1:8000/docs
+
+
+### 5. API Endpoints
+
+GET /api/v1/regular_search – keyword-based search
+GET /api/v1/semantic_search – semantic search using embeddings
+GET /api/v1/get_docs_per_year_count – number of documents per year
+GET /api/health – health check
+GET /boom – test error endpoint
+
+
+# 6. Start frontend
+
+```bash
+cd final_project/getting_started/frontend
+npm run serve
+
+The server will run at:
+http://127.0.0.1:8080
+```
+
+
+### Notes
+
+Indices used: apod_raw, apod_embedding, apod_n_gram, apod
+
+The project demonstrates both traditional text search and semantic search with embeddings.
