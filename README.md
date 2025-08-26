@@ -87,11 +87,14 @@ API docs: http://127.0.0.1:8000/docs
 
 ### 5. API Endpoints
 
-GET /api/v1/regular_search – keyword-based search
-GET /api/v1/semantic_search – semantic search using embeddings
-GET /api/v1/get_docs_per_year_count – number of documents per year
-GET /api/health – health check
-GET /boom – test error endpoint
+| Method | Endpoint                          | Description                      |
+| ------ | --------------------------------- | -------------------------------- |
+| GET    | `/api/v1/regular_search`          | Keyword-based search             |
+| GET    | `/api/v1/semantic_search`         | Semantic search using embeddings |
+| GET    | `/api/v1/get_docs_per_year_count` | Number of documents per year     |
+| GET    | `/api/health`                     | Health check                     |
+| GET    | `/boom`                           | Test error endpoint              |
+
 
 
 # 6. Start frontend
